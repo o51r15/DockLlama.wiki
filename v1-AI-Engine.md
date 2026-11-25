@@ -1,3 +1,6 @@
+> [!NOTE]
+> **This page describes the original DockLlama (v1)**, kept for anyone still running it. DockLlama 2 works differently: see [Home](Home).
+
 This page explains how DockLlama evaluates container health — from raw logs to an actionable AI verdict.
 
 ---

@@ -1,4 +1,7 @@
-All configuration lives in `config.yaml`. The repo ships a fully annotated `config.example.yaml` — copy it and edit. Most settings are also editable from the [Web UI](Web-UI) Settings page. The monitor reloads config from disk, so many changes take effect on the next cycle without a restart.
+> [!NOTE]
+> **This page describes the original DockLlama (v1)**, kept for anyone still running it. DockLlama 2 works differently: see [Home](Home).
+
+All configuration lives in `config.yaml`. The repo ships a fully annotated `config.example.yaml` — copy it and edit. Most settings are also editable from the [Web UI](v1-Web-UI) Settings page. The monitor reloads config from disk, so many changes take effect on the next cycle without a restart.
 
 ---
 
@@ -78,7 +81,7 @@ ignore_patterns:
 
 ### Adding and removing containers
 
-Containers can be added or removed from the [Web UI](Web-UI) Settings → Containers tab. When a container is removed, its configuration is archived in the database and can be restored. An optional "purge" deletes all historical data for that container.
+Containers can be added or removed from the [Web UI](v1-Web-UI) Settings → Containers tab. When a container is removed, its configuration is archived in the database and can be restored. An optional "purge" deletes all historical data for that container.
 
 ---
 
@@ -110,7 +113,7 @@ alerts:
   # - "gotify://hostname/token"
 ```
 
-Uses [Apprise](https://github.com/caronc/apprise) for notifications. Supports 80+ services including Discord, Gotify, Telegram, Pushover, Slack, email, and more. See [Notifications](Notifications) for setup details.
+Uses [Apprise](https://github.com/caronc/apprise) for notifications. Supports 80+ services including Discord, Gotify, Telegram, Pushover, Slack, email, and more. See [Notifications](v1-Notifications) for setup details.
 
 ---
 
@@ -147,7 +150,7 @@ Dependency groups define ordered restart sequences. If any member needs a restar
 
 ## Per-container prompt configuration
 
-Beyond the `context_prompt` in `config.yaml`, the [Web UI](Web-UI) Settings → Prompts tab provides a full prompt editor with:
+Beyond the `context_prompt` in `config.yaml`, the [Web UI](v1-Web-UI) Settings → Prompts tab provides a full prompt editor with:
 
 - **Base prompt override** — replace the global system prompt for this container only
 - **Context prompt** — additional context about what the container does

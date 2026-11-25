@@ -1,71 +1,36 @@
-DockLlama sends notifications through [Apprise](https://github.com/caronc/apprise), supporting 80+ notification services. Notifications are optional.
+# Notifications
 
----
+Settings → Notifications (also the last step of the setup guide). Pick a service, fill in one or
+two fields, **Send test**, **Save**. You can add several.
 
-## Setup
-
-Add Apprise URLs under Settings → Notifications, or in `config.yaml`:
-
-```yaml
-alerts:
-  urls:
-    - "discord://webhook_id/webhook_token"
-    - "gotify://hostname/token"
-    - "tgram://bot_token/chat_id"
-    - "pover://user_key@app_token"
-```
-
-Each URL follows Apprise's URL schema. See the [Apprise wiki](https://github.com/caronc/apprise/wiki) for the full list of supported services and their URL formats.
-
-### Common services
-
-| Service | URL format |
+| Service | What you need |
 |---|---|
-| Discord | `discord://webhook_id/webhook_token` |
-| Gotify | `gotify://hostname/token` |
-| Telegram | `tgram://bot_token/chat_id` |
-| Pushover | `pover://user_key@app_token` |
-| Slack | `slack://token_a/token_b/token_c/#channel` |
-| Email (SMTP) | `mailto://user:pass@smtp.example.com?to=you@example.com` |
+| **ntfy** (recommended) | Nothing. DockLlama makes a private topic; scan the QR code with the ntfy app. Your own ntfy server works too. |
+| Discord | A channel webhook URL |
+| Telegram | A bot token (from @BotFather) and your chat ID (from @userinfobot) |
+| Gotify | Your server address and an app token |
+| Pushover | Your user key and an app token |
+| Email | Your address and an app password (Gmail, Outlook, Yahoo and most others work) |
+| Other | Any [Apprise](https://github.com/caronc/apprise/wiki) URL |
 
-The Settings page has a **Test Notification** button that sends a test message to all configured URLs.
+## What gets sent
 
----
+- **A problem starts** (Having problems / Down or failing). "Needs a look" only if you tick it.
+- **It recovers**, if you were told about it.
+- **"Still broken"** every 6 hours while it lasts (or 1, 3, 12, 24 hours, or never).
+- **DockLlama can't check**: one message when containers couldn't be checked 3 rounds in a row (the
+  AI server or a machine is down), and one when it works again.
+- **Restarts** DockLlama made, and whether they worked.
+- **The daily summary**, at the time you choose (default 08:00 your time): written by your AI, or a
+  plain list without it.
 
-## What triggers notifications
+You get one message when something changes, not one per check. More than 3 changes at once arrive
+as one message. Each destination has its own ticks for what it receives, and can be paused.
 
-Notifications fire when the AI evaluation detects a status change or issue:
+**Quiet hours** (Settings → Checking and fixing) hold messages; whatever is still true when they end
+is sent then.
 
-- Container status transitions (e.g., healthy → degraded, degraded → critical)
-- Restart actions taken (when dry-run is off)
-- Evaluation errors (Ollama unreachable, Docker daemon issues)
-
----
-
-## Daily digest
-
-```yaml
-digest:
-  enabled: true
-  schedule_cron: "0 7 * * *"
-```
-
-When enabled, the digest model generates a natural-language fleet summary at the scheduled time. The digest covers the last 24 hours and includes: containers that had issues, status trends, resource usage patterns, and recommendations.
-
-Digests are viewable in the web UI under Insights → Digest, and can be sent as a notification. The digest time window is configurable from Settings.
+Messages link back to the container's page, using the address you set them up from.
 
 ---
-
-## Blackout windows
-
-Blackout windows suppress notifications during planned maintenance. When a blackout is active for a container, evaluations still run and are recorded, but no notifications are sent.
-
-Manage blackout windows from the Settings page or via the API:
-
-```
-POST /api/blackouts      — create a window
-GET  /api/blackouts      — list all windows
-DELETE /api/blackouts/id  — remove a window
-```
-
-Blackout windows can be one-time (with a start and end time) or recurring (e.g., every Sunday 2am–4am for weekly maintenance).
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*

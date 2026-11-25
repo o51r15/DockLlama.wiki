@@ -1,3 +1,6 @@
+> [!NOTE]
+> **This page describes the original DockLlama (v1)**, kept for anyone still running it. DockLlama 2 works differently: see [Home](Home).
+
 DockLlama ships a web UI on port 8556. The interface has three main pages accessible from the top navigation: **Dashboard**, **Insights**, and **Settings**.
 
 ---
@@ -60,7 +63,7 @@ The Settings page has six tabs:
 
 ### Notifications
 
-Configure alert URLs using [Apprise](https://github.com/caronc/apprise) syntax. Add, remove, and test notification endpoints. Supports Discord, Gotify, Telegram, Pushover, Slack, email, and 80+ services. See [Notifications](Notifications).
+Configure alert URLs using [Apprise](https://github.com/caronc/apprise) syntax. Add, remove, and test notification endpoints. Supports Discord, Gotify, Telegram, Pushover, Slack, email, and 80+ services. See [Notifications](v1-Notifications).
 
 ### Prompts
 

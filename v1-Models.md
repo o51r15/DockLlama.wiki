@@ -1,3 +1,6 @@
+> [!NOTE]
+> **This page describes the original DockLlama (v1)**, kept for anyone still running it. DockLlama 2 works differently: see [Home](Home).
+
 DockLlama uses Ollama to run local LLMs. Any model available on your Ollama instance can be used, but performance varies significantly. This page covers benchmarking, model tiers, and recommendations.
 
 ---

@@ -1,61 +1,66 @@
+# FAQ
+
 ## What does DockLlama actually do?
 
-It monitors your Docker containers by pulling their logs, preprocessing them into structured summaries, and sending those summaries to a local LLM (via Ollama) for health evaluation. The AI returns a structured verdict: status, health score, confidence, root cause, and recommended action. If something is wrong and dry-run is off, it can restart the container automatically.
+It watches your Docker containers and tells you in plain words which ones need attention and what to do. First it
+reads Docker's own facts (is it running, did it crash, is it restarting in a loop, was it killed for using too much
+memory, is its health check failing). Then, if you have Ollama, a local AI reads the container's new log lines and
+explains what's going on. You get a message when something breaks and when it recovers.
 
 ## How is this different from Uptime Kuma or Portainer?
 
-Uptime monitors tell you *that* a container is down. Log aggregators (Loki, ELK) collect logs but leave analysis to you. DockLlama uses an LLM to explain *what* failed, *why*, and what to do about it — with root cause classification and scored confidence. It also does this entirely locally with no cloud dependency.
+Uptime monitors check that an address answers; Portainer shows you containers and lets you manage them. DockLlama
+explains *what* is wrong and *what to do*, from the logs and Docker's facts, and shows the evidence. Its
+[web page checks](How-Checks-Work#web-page-check) only use local addresses, so a Cloudflare error page can't make a
+frozen app look fine.
 
-## Do I need a GPU?
+## Do my logs leave my network?
 
-Not strictly. Ollama can run models on CPU, but it will be slow. A dedicated GPU with at least 4 GB VRAM is recommended. Even a modest GPU running a 3B model like `llama3.2:3b` produces useful results — the preprocessor does the heavy lifting.
+No. The AI runs on your own Ollama server. Passwords and tokens in log lines are masked before anything is stored,
+shown or sent. The only things that leave are the notifications you set up, to the services you choose.
+
+## Do I need a GPU, or even AI?
+
+No to both. Without AI, DockLlama still catches crashes, restart loops, out-of-memory kills, failing health checks and
+frozen web pages. With Ollama on a computer without a graphics card, small models work, just slower. The setup guide
+asks what your Ollama machine has and suggests a model that fits; [AI and models](AI-and-Models) explains testing.
 
 ## Can Ollama be on a different machine?
 
-Yes. Set `ollama.base_url` to point at the remote Ollama instance (e.g., `http://192.168.1.100:11434`). DockLlama communicates over HTTP.
+Yes. Ollama only answers on its own computer until you change one setting; [Installation](Installation#ollama-on-another-computer)
+shows how for Windows, Mac, Linux and Docker.
+
+## Which model should I use?
+
+Let DockLlama test them on your own Ollama server (Settings → AI → Test all). The same model can score and run very
+differently on different hardware, so results from someone else's computer are only a starting point.
+DockLlama suggests one; you choose.
 
 ## Will DockLlama restart my containers?
 
-Only if `dry_run: false` *and* the AI recommends a restart *and* cooldown limits haven't been hit. By default, `dry_run` is `true` — DockLlama evaluates and reports but takes no action. Leave it on until you're confident in your configuration.
+Not unless you turn it on. Pick **Auto-restart** in Settings → Checking and fixing and choose the containers it may
+restart. Even then it only restarts when a restart would help, within limits and outside quiet hours, and never crash
+loops or out-of-memory kills (Docker already handles those). See [Restarts](Restarts).
 
 ## What happens if Ollama is down?
 
-The evaluation cycle logs an error and skips. Containers are not affected. Health check monitoring (HTTP/TCP) continues independently if configured. The dashboard shows the last successful evaluation. When Ollama comes back, evaluations resume automatically.
+Containers show **Couldn't check** with the reason, never "fine". The rules that don't need AI keep working. After three
+rounds in a row DockLlama sends one message saying it can't reach its AI server.
 
-## How do I teach the AI what's normal for my container?
+## How do I teach the AI what's normal for a container?
 
-Three ways, from simplest to most detailed:
+On the container's page, use **Tell DockLlama what's normal**, for example "This is a VPN. Brief reconnects are normal."
+Advanced users can also write their own AI instructions (Settings → Advanced) and test them on every model first.
 
-1. **Context prompt** — a sentence or two in Settings → Prompts explaining what the container does and what's expected. Example: "This is a BitTorrent client. DHT errors and tracker timeouts are normal."
+## Can it watch containers on other machines?
 
-2. **Known patterns** — tag specific log patterns as `routine` so the AI doesn't flag them. The AI sees these tags in its prompt.
+Yes, with a small helper, DockLlama Remote, on each other machine. It never sends container environment variables
+(which can hold passwords). See [Watching other machines](Other-Machines).
 
-3. **Scoring references** — few-shot examples showing the AI exactly what score to give for specific log scenarios.
+## How do I back it up?
 
-## My container shows "unknown" status
+Settings → Backup. Backups are automatic (daily by default) and land in a `backups` folder next to the compose file.
+See [Backup and restore](Backup-and-Restore).
 
-This means no evaluation has completed yet. Common causes: the container was just added, Ollama is unreachable, or the model is still loading. Check the Ollama connection from Settings → Models.
-
-## The AI keeps flagging routine errors as degraded
-
-Add those error patterns as "routine" known patterns in Settings → Prompts for that container. The AI's prompt will include these tags and it will learn to ignore them. This is the most common tuning needed.
-
-## Can I use different models for different containers?
-
-Yes. Set `model_override` in the container's config (or via Settings → Containers) to use a larger, more accurate model for critical containers while the rest of the fleet uses the default.
-
-## How much VRAM do I need?
-
-Depends on the model. See the [Models](Models) page for size requirements. The smallest usable model (`llama3.2:3b`) needs about 2 GB. The best performer (`phi4:latest`) needs about 9 GB. You can only run one model at a time on most setups — Ollama swaps models as needed.
-
-## Where is my data stored?
-
-In a SQLite database inside the `dockllama-data` Docker volume (or at the path set by `monitoring.db_path`). This contains all events, evaluations, stats, prompts, health checks, benchmark results, and container knowledge. Mount it as a named volume so it survives container recreation.
-
-## Can I run it without Docker?
-
-Yes. Clone the repo, install requirements, and run `python -m dockllama config.yaml`. You still need Docker on the host for container monitoring (DockLlama accesses the Docker daemon via the socket or TCP). See [Installation](Installation).
-
-## Does it support Docker Compose?
-
-DockLlama monitors individual containers regardless of how they were started. It reads container names from the Docker daemon. Compose groups and dependency groups are a DockLlama concept for coordinating restarts — they don't require Docker Compose.
+---
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*

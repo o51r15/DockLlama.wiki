@@ -1,3 +1,6 @@
+> [!NOTE]
+> **This page describes the original DockLlama (v1)**, kept for anyone still running it. DockLlama 2 works differently: see [Home](Home).
+
 All endpoints are under `/api/`. The API is unauthenticated by default.
 
 ---
