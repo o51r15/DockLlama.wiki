@@ -39,7 +39,7 @@ docker run -d \
 |---|---|
 | `/var/run/docker.sock` | Read-only access to the Docker daemon for listing containers and pulling logs |
 | `config.yaml` | Your configuration file (see [Configuration](v1-Configuration)) |
-| `dockllama-data` | Named volume for the SQLite database — persists across container recreations |
+| `dockllama-data` | Named volume for the SQLite database; persists across container recreations |
 | `TZ` | Timezone for log timestamps and digest scheduling |
 
 The web UI is available at `http://your-server:8556`. On first launch, a setup wizard walks you through connecting to Ollama and adding containers.
@@ -64,7 +64,7 @@ services:
     image: ghcr.io/o51r15/dockllama:dev
     restart: unless-stopped
     group_add:
-      - "973"  # your Docker socket GID — run: stat -c '%g' /var/run/docker.sock
+      - "973"  # your Docker socket GID; run: stat -c '%g' /var/run/docker.sock
     ports:
       - "8556:8556"
     volumes:
@@ -86,7 +86,7 @@ volumes:
 git clone https://github.com/o51r15/DockLlama.git
 cd DockLlama
 cp config.example.yaml config.yaml
-# Edit config.yaml — set your Ollama URL and containers
+# Edit config.yaml; set your Ollama URL and containers
 
 pip install -r requirements.txt
 python -m dockllama config.yaml
@@ -106,7 +106,7 @@ docker pull ghcr.io/o51r15/dockllama:dev
 # Re-run with the same docker run command
 ```
 
-> **Important:** You must `stop`, `rm`, and `rmi` the old image before pulling. Docker caches layers aggressively — `docker pull` alone may not fetch the latest build.
+> **Important:** You must `stop`, `rm`, and `rmi` the old image before pulling. Docker caches layers aggressively, so `docker pull` alone may not fetch the latest build.
 
 **From source:**
 

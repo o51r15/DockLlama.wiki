@@ -66,9 +66,9 @@ Blackout windows suppress notifications during planned maintenance. When a black
 Manage blackout windows from the Settings page or via the API:
 
 ```
-POST /api/blackouts      — create a window
-GET  /api/blackouts      — list all windows
-DELETE /api/blackouts/id  — remove a window
+POST /api/blackouts  # create a window
+GET  /api/blackouts  # list all windows
+DELETE /api/blackouts/id  # remove a window
 ```
 
 Blackout windows can be one-time (with a start and end time) or recurring (e.g., every Sunday 2am–4am for weekly maintenance).

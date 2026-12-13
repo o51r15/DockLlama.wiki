@@ -27,7 +27,7 @@ volumes:
   dockllama-data:
 ```
 
-Then open **`http://<this machine's IP>:8556`** in a browser. (On Linux, `hostname -I` shows the IP.)
+Then open `http://<this machine's IP>:8556` in a browser. (On Linux, `hostname -I` shows the IP.)
 A short setup guide takes it from there.
 
 Runs on Docker Engine on Linux, Docker Desktop (Windows/Mac), Unraid and Synology, on Intel/AMD and
@@ -39,20 +39,20 @@ gives a false sense of safety.
 
 ## The setup guide
 
-1. **Create a password.** (On a private network you can turn sign-in off instead, in the compose file;
+1. Create a password. (On a private network you can turn sign-in off instead, in the compose file;
    see [Setup in detail](Installation#running-without-a-password).)
-2. **Connect your AI.** DockLlama looks for Ollama by itself. If nothing answers, it shows the one
+2. Connect your AI. DockLlama looks for Ollama by itself. If nothing answers, it shows the one
    setting to change on Windows, Mac, Linux or Docker. No Ollama? Add it next to DockLlama with the
-   snippet it gives you, or **continue without AI**: DockLlama still watches every container's state,
+   snippet it gives you, or continue without AI: DockLlama still watches every container's state,
    crashes, restart loops, out-of-memory kills and health checks.
-3. **Pick a model.** Tell it what the Ollama machine has (graphics card size), and DockLlama suggests a
-   model. **Quick start** uses it right away and tests the others in the background; **Test all now**
+3. Pick a model. Tell it what the Ollama machine has (graphics card size), and DockLlama suggests a
+   model. Quick start uses it right away and tests the others in the background; Test all now
    lets you watch every model being tested first. Suggested downloads are one click.
-4. **Pick containers.** Running ones are ticked; DockLlama itself and the Ollama container aren't.
-5. **Notifications** (optional): ntfy (recommended; free phone app, with a QR code), Discord,
+4. Pick containers. Running ones are ticked; DockLlama itself and the Ollama container aren't.
+5. Notifications (optional): ntfy (recommended; free phone app, with a QR code), Discord,
    Telegram, Gotify, Pushover, email, or any Apprise URL. Send test, done.
 
-Everything can be changed later in **Settings**, and the guide can be run again from Settings → Account.
+Everything can be changed later in Settings, and the guide can be run again from Settings → Account.
 
 ## Forgot your password?
 
@@ -137,4 +137,4 @@ DockLlama asks for a password on first start. If it only runs on a private netwo
 Anyone who can open the page can then see your containers and restart them. This can only be switched in the compose file, not from the web page, so someone who opens the page can't turn the lock off. Remove the line to turn sign-in back on; you'll be asked to create a password if there isn't one.
 
 ---
-*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.1.*

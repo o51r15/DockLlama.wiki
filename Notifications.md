@@ -33,4 +33,4 @@ is sent then.
 Messages link back to the container's page, using the address you set them up from.
 
 ---
-*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.1.*

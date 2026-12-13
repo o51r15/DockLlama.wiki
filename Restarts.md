@@ -50,4 +50,4 @@ The **Restart** button on a container's page works in either mode (it's greyed o
 when the machine doesn't allow restarts).
 
 ---
-*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.1.*

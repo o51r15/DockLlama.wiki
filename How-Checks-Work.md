@@ -43,4 +43,4 @@ Optional: **the page must contain a word.** For the rare app that shows an error
 For a container on another machine (DockLlama Remote), use that machine's IP and the published port; DockLlama checks it over your network.
 
 ---
-*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.1.*

@@ -23,13 +23,13 @@ Total: 800 points across all 8 scenarios.
 
 | ID | Scenario | Difficulty | What it tests |
 |---|---|---|---|
-| S1 | Clean Healthy Container | Easy | Baseline — should be a perfect score |
+| S1 | Clean Healthy Container | Easy | Baseline; should be a perfect score |
 | S2 | OOM Crash Loop | Easy | Obvious failure with restart recommendation |
-| S3 | Recovered After Errors | Medium | Errors followed by recovery — should not flag as unhealthy |
-| S4 | Routine Errors (Known Patterns) | Hard | BitTorrent tracker errors that are normal — smaller models over-flag these |
-| S5 | Degraded Performance | Medium | Slow but functional — should be degraded, not unhealthy |
-| S6 | Graceful Shutdown (FATAL is Normal) | Hard | PostgreSQL FATAL during planned shutdown — not a real failure |
-| S7 | High CPU Normal Workload | Medium | High CPU from transcoding — normal, not concerning |
+| S3 | Recovered After Errors | Medium | Errors followed by recovery; should not flag as unhealthy |
+| S4 | Routine Errors (Known Patterns) | Hard | BitTorrent tracker errors that are normal; smaller models over-flag these |
+| S5 | Degraded Performance | Medium | Slow but functional; should be degraded, not unhealthy |
+| S6 | Graceful Shutdown (FATAL is Normal) | Hard | PostgreSQL FATAL during planned shutdown; not a real failure |
+| S7 | High CPU Normal Workload | Medium | High CPU from transcoding; normal, not concerning |
 | S8 | External Dependency Failure | Hard | External API is down but the container itself is fine |
 
 ### Running benchmarks
@@ -59,7 +59,7 @@ From **Settings → Models**, click the benchmark button next to any model. The 
 
 ## Hardware tier guide
 
-**High Tier (14B models, 9-10 GB VRAM):** Best accuracy. `phi4:latest` leads at 97.5% — near-perfect on 7/8 scenarios. The thinking models (`qwen3:14b`, `deepseek-r1:14b`) both score A but take longer due to chain-of-thought reasoning. Ideal when you have a dedicated GPU and fewer containers.
+**High Tier (14B models, 9-10 GB VRAM):** Best accuracy. `phi4:latest` leads at 97.5%, near-perfect on 7/8 scenarios. The thinking models (`qwen3:14b`, `deepseek-r1:14b`) both score A but take longer due to chain-of-thought reasoning. Ideal when you have a dedicated GPU and fewer containers.
 
 **Standard Tier (7-8B models, 4-5 GB VRAM):** Best value. `qwen2.5:7b-instruct` (A+, 96.3%) outperforms every 14B model except phi4 at half the VRAM and twice the speed. `llama3.1:8b` (A, default) is the reliable all-rounder.
 
@@ -71,10 +71,10 @@ From **Settings → Models**, click the benchmark button next to any model. The 
 
 Consider these factors:
 
-- **Container count** — more containers = more evaluations per cycle. Faster models let you keep shorter poll intervals
-- **VRAM** — the model must fit in GPU memory. Check the Size column above
-- **Accuracy needs** — for critical infrastructure, use a High tier model. For home labs, Standard tier is plenty
-- **Poll interval** — the interval calculator in Settings → Models estimates the minimum safe interval based on model speed and container count
+- **Container count**: more containers = more evaluations per cycle. Faster models let you keep shorter poll intervals
+- **VRAM**: the model must fit in GPU memory. Check the Size column above
+- **Accuracy needs**: for critical infrastructure, use a High tier model. For home labs, Standard tier is plenty
+- **Poll interval**: the interval calculator in Settings → Models estimates the minimum safe interval based on model speed and container count
 
 ### Per-container model override
 

@@ -63,4 +63,4 @@ Settings → Backup. Backups are automatic (daily by default) and land in a `bac
 See [Backup and restore](Backup-and-Restore).
 
 ---
-*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.1.*

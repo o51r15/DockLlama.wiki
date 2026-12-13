@@ -7,11 +7,11 @@ It monitors your Docker containers by pulling their logs, preprocessing them int
 
 ## How is this different from Uptime Kuma or Portainer?
 
-Uptime monitors tell you *that* a container is down. Log aggregators (Loki, ELK) collect logs but leave analysis to you. DockLlama uses an LLM to explain *what* failed, *why*, and what to do about it — with root cause classification and scored confidence. It also does this entirely locally with no cloud dependency.
+Uptime monitors tell you *that* a container is down. Log aggregators (Loki, ELK) collect logs but leave analysis to you. DockLlama uses an LLM to explain *what* failed, *why*, and what to do about it, with root cause classification and scored confidence. It also does this entirely locally with no cloud dependency.
 
 ## Do I need a GPU?
 
-Not strictly. Ollama can run models on CPU, but it will be slow. A dedicated GPU with at least 4 GB VRAM is recommended. Even a modest GPU running a 3B model like `llama3.2:3b` produces useful results — the preprocessor does the heavy lifting.
+Not strictly. Ollama can run models on CPU, but it will be slow. A dedicated GPU with at least 4 GB VRAM is recommended. Even a modest GPU running a 3B model like `llama3.2:3b` produces useful results, because the preprocessor does the heavy lifting.
 
 ## Can Ollama be on a different machine?
 
@@ -19,7 +19,7 @@ Yes. Set `ollama.base_url` to point at the remote Ollama instance (e.g., `http:/
 
 ## Will DockLlama restart my containers?
 
-Only if `dry_run: false` *and* the AI recommends a restart *and* cooldown limits haven't been hit. By default, `dry_run` is `true` — DockLlama evaluates and reports but takes no action. Leave it on until you're confident in your configuration.
+Only if `dry_run: false` *and* the AI recommends a restart *and* cooldown limits haven't been hit. By default, `dry_run` is `true`: DockLlama evaluates and reports but takes no action. Leave it on until you're confident in your configuration.
 
 ## What happens if Ollama is down?
 
@@ -29,11 +29,11 @@ The evaluation cycle logs an error and skips. Containers are not affected. Healt
 
 Three ways, from simplest to most detailed:
 
-1. **Context prompt** — a sentence or two in Settings → Prompts explaining what the container does and what's expected. Example: "This is a BitTorrent client. DHT errors and tracker timeouts are normal."
+1. **Context prompt**: a sentence or two in Settings → Prompts explaining what the container does and what's expected. Example: "This is a BitTorrent client. DHT errors and tracker timeouts are normal."
 
-2. **Known patterns** — tag specific log patterns as `routine` so the AI doesn't flag them. The AI sees these tags in its prompt.
+2. **Known patterns**: tag specific log patterns as `routine` so the AI doesn't flag them. The AI sees these tags in its prompt.
 
-3. **Scoring references** — few-shot examples showing the AI exactly what score to give for specific log scenarios.
+3. **Scoring references**: few-shot examples showing the AI exactly what score to give for specific log scenarios.
 
 ## My container shows "unknown" status
 
@@ -49,7 +49,7 @@ Yes. Set `model_override` in the container's config (or via Settings → Contain
 
 ## How much VRAM do I need?
 
-Depends on the model. See the [Models](v1-Models) page for size requirements. The smallest usable model (`llama3.2:3b`) needs about 2 GB. The best performer (`phi4:latest`) needs about 9 GB. You can only run one model at a time on most setups — Ollama swaps models as needed.
+Depends on the model. See the [Models](v1-Models) page for size requirements. The smallest usable model (`llama3.2:3b`) needs about 2 GB. The best performer (`phi4:latest`) needs about 9 GB. You can only run one model at a time on most setups; Ollama swaps models as needed.
 
 ## Where is my data stored?
 
@@ -61,4 +61,4 @@ Yes. Clone the repo, install requirements, and run `python -m dockllama config.y
 
 ## Does it support Docker Compose?
 
-DockLlama monitors individual containers regardless of how they were started. It reads container names from the Docker daemon. Compose groups and dependency groups are a DockLlama concept for coordinating restarts — they don't require Docker Compose.
+DockLlama monitors individual containers regardless of how they were started. It reads container names from the Docker daemon. Compose groups and dependency groups are a DockLlama concept for coordinating restarts; they don't require Docker Compose.

@@ -1,7 +1,7 @@
 > [!NOTE]
 > **This page describes the original DockLlama (v1)**, kept for anyone still running it. DockLlama 2 works differently: see [Home](Home).
 
-All configuration lives in `config.yaml`. The repo ships a fully annotated `config.example.yaml` — copy it and edit. Most settings are also editable from the [Web UI](v1-Web-UI) Settings page. The monitor reloads config from disk, so many changes take effect on the next cycle without a restart.
+All configuration lives in `config.yaml`. The repo ships a fully annotated `config.example.yaml`; copy it and edit. Most settings are also editable from the [Web UI](v1-Web-UI) Settings page. The monitor reloads config from disk, so many changes take effect on the next cycle without a restart.
 
 ---
 
@@ -64,13 +64,13 @@ containers:
 | `name` | Docker container name (must match exactly) |
 | `enabled` | Whether this container is monitored |
 | `context_prompt` | Extra context sent to the LLM explaining what this container does and what's normal for it |
-| `ignore_patterns` | Regex patterns — matching log lines are filtered out before evaluation |
+| `ignore_patterns` | Regex patterns; matching log lines are filtered out before evaluation |
 | `model_override` | Use a different Ollama model for this container (overrides `default_model`) |
 | `compose_group` | Containers in the same group restart together in order |
 
 ### Ignore patterns
 
-Patterns are Python regular expressions matched against each log line. Lines that match are silently dropped before the preprocessor sees them. Use these for extremely noisy log lines that aren't worth evaluating — checkpoint messages, routine heartbeats, debug spam.
+Patterns are Python regular expressions matched against each log line. Lines that match are silently dropped before the preprocessor sees them. Use these for extremely noisy log lines that aren't worth evaluating: checkpoint messages, routine heartbeats, debug spam.
 
 ```yaml
 ignore_patterns:
@@ -100,7 +100,7 @@ cooldowns:
 | `initial_minutes` | `5` | Cooldown after the first restart |
 | `backoff_multiplier` | `3` | Each subsequent restart multiplies the cooldown by this factor |
 | `max_cooldown_minutes` | `120` | Cooldown ceiling |
-| `max_restarts_per_hour` | `3` | Boot-loop breaker — if a container exceeds this, restarts are blocked |
+| `max_restarts_per_hour` | `3` | Boot-loop breaker; if a container exceeds this, restarts are blocked |
 
 ---
 
@@ -152,9 +152,9 @@ Dependency groups define ordered restart sequences. If any member needs a restar
 
 Beyond the `context_prompt` in `config.yaml`, the [Web UI](v1-Web-UI) Settings → Prompts tab provides a full prompt editor with:
 
-- **Base prompt override** — replace the global system prompt for this container only
-- **Context prompt** — additional context about what the container does
-- **Scoring references** — few-shot examples teaching the LLM expected scores for specific scenarios
-- **Known patterns** — tag specific log patterns as routine, expected, or critical
+- **Base prompt override**: replace the global system prompt for this container only
+- **Context prompt**: additional context about what the container does
+- **Scoring references**: few-shot examples teaching the LLM expected scores for specific scenarios
+- **Known patterns**: tag specific log patterns as routine, expected, or critical
 
 Changes are stored in the database and take effect on the next evaluation cycle. A "Revert to Config" button restores the `config.yaml` defaults.

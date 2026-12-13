@@ -44,4 +44,4 @@ A backup made by an older DockLlama is upgraded as it's restored. A backup from 
 Your password is never changed by a restore. If you've forgotten it, see [Troubleshooting](Troubleshooting).
 
 ---
-*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.0.*
+*These pages are built from [`docs/`](https://github.com/o51r15/DockLlama/tree/v2/docs) in the repository for DockLlama 2.0.1.*

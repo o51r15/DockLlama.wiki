@@ -48,8 +48,8 @@ Browse raw and filtered logs for any container. Features:
 - Container selector dropdown
 - Log level filtering
 - Search within logs
-- On-demand AI evaluation — select a log range and trigger an evaluation against it
-- Log evaluation history — view past on-demand evaluations with the AI's full analysis
+- On-demand AI evaluation: select a log range and trigger an evaluation against it
+- Log evaluation history: view past on-demand evaluations with the AI's full analysis
 
 ### Digest
 
@@ -69,12 +69,12 @@ Configure alert URLs using [Apprise](https://github.com/caronc/apprise) syntax. 
 
 Per-container prompt editor. Select a container to configure:
 
-- **Base prompt override** — a checkbox to unlock a textarea that replaces the global system prompt for this container only. Shows a warning that this overrides the base prompt
-- **Context prompt** — additional context about what the container does and what's normal
-- **Scoring references** — few-shot examples teaching the AI expected scores for specific log scenarios
-- **Known patterns** — tag log patterns as routine, expected, or critical so the AI doesn't over-react to known noise
-- **Test against logs** — send the current prompt configuration against the container's live logs and see the AI's response
-- **Revert to config** — restore the `config.yaml` defaults (only shown when the prompt has been customized in the database)
+- **Base prompt override**: a checkbox to unlock a textarea that replaces the global system prompt for this container only. Shows a warning that this overrides the base prompt
+- **Context prompt**: additional context about what the container does and what's normal
+- **Scoring references**: few-shot examples teaching the AI expected scores for specific log scenarios
+- **Known patterns**: tag log patterns as routine, expected, or critical so the AI doesn't over-react to known noise
+- **Test against logs**: send the current prompt configuration against the container's live logs and see the AI's response
+- **Revert to config**: restore the `config.yaml` defaults (only shown when the prompt has been customized in the database)
 
 ### Models
 
@@ -82,8 +82,8 @@ Manage Ollama models:
 
 - View all available models on the connected Ollama instance with size, family, and parameter count
 - Set the default evaluation model and digest model
-- **Benchmark** — run the full 8-scenario benchmark suite against any model to get a score, grade, and per-scenario breakdown. Results persist in the database
-- **Interval calculator** — hardware-aware tool that estimates the optimal poll interval based on model speed and container count
+- **Benchmark**: run the full 8-scenario benchmark suite against any model to get a score, grade, and per-scenario breakdown. Results persist in the database
+- **Interval calculator**: hardware-aware tool that estimates the optimal poll interval based on model speed and container count
 - View benchmark history for all tested models
 
 ### Containers
@@ -92,7 +92,7 @@ Add and remove monitored containers:
 
 - Browse all Docker containers on the host (running and stopped)
 - Add containers to monitoring with one click
-- Remove containers from monitoring — configuration is archived and can be restored
+- Remove containers from monitoring: configuration is archived and can be restored
 - Optional purge of all historical data when removing
 - Manage tags per container
 
@@ -111,7 +111,7 @@ Manage the global system prompts that the AI uses for all evaluations:
 
 - View and edit the active base prompt for evaluation and digest
 - Clone prompts to create variants
-- Switch the active prompt — takes effect on the next evaluation cycle
+- Switch the active prompt: takes effect on the next evaluation cycle
 - Reset to the built-in default
 
 ---

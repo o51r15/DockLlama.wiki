@@ -9,9 +9,9 @@ A practical guide to the problems people actually hit. Most issues fall into thr
 
 ### Ollama is "unreachable" on the health page
 
-- Confirm the URL is reachable from inside the DockLlama container. `http://localhost:11434` on the host is **not** `http://localhost:11434` inside a container — use the host's LAN IP or Docker's `host.docker.internal` if available.
+- Confirm the URL is reachable from inside the DockLlama container. `http://localhost:11434` on the host is **not** `http://localhost:11434` inside a container: use the host's LAN IP or Docker's `host.docker.internal` if available.
 - Confirm Ollama is running and the model is pulled: `ollama list` on the Ollama host.
-- Check the timeout — large models loading into VRAM for the first time can exceed the default 120s. Increase `ollama.timeout_seconds` if needed.
+- Check the timeout: large models loading into VRAM for the first time can exceed the default 120s. Increase `ollama.timeout_seconds` if needed.
 
 ### Docker socket permission denied
 
@@ -39,7 +39,7 @@ No evaluation has completed. Possible causes: the container was just added, Olla
 
 The most common tuning issue. Fix it by adding the noisy patterns as "routine" known patterns in Settings → Prompts for that container. The AI's prompt includes these tags and will learn to ignore them.
 
-For very noisy lines that aren't worth evaluating at all, add them as `ignore_patterns` in the container config instead — they'll be stripped before the preprocessor even sees them.
+For very noisy lines that aren't worth evaluating at all, add them as `ignore_patterns` in the container config instead; they'll be stripped before the preprocessor even sees them.
 
 ### Evaluation takes too long
 
@@ -60,21 +60,21 @@ Some models (especially reasoning/thinking models like `deepseek-r1`) output cha
 
 Check these in order:
 
-1. **Dry-run mode** — the most common cause. `dry_run: true` (the default) prevents all restarts. Set it to `false` in config or Settings when you're ready.
-2. **Cooldown** — the container may have hit `max_restarts_per_hour` (default 3). Check the event log for cooldown entries.
-3. **Blackout window** — an active blackout window suppresses actions for the container.
+1. **Dry-run mode**: the most common cause. `dry_run: true` (the default) prevents all restarts. Set it to `false` in config or Settings when you're ready.
+2. **Cooldown**: the container may have hit `max_restarts_per_hour` (default 3). Check the event log for cooldown entries.
+3. **Blackout window**: an active blackout window suppresses actions for the container.
 
 ### Container keeps restart-looping
 
 The boot-loop protection kicks in at `max_restarts_per_hour` (default 3). If a container is restart-looping:
 
 1. The automatic restarts will stop after 3 attempts within an hour.
-2. Check the event log for the root cause — the AI's evaluation should explain what's failing.
+2. Check the event log for the root cause: the AI's evaluation should explain what's failing.
 3. Fix the underlying issue before resetting cooldowns.
 
 ### Dependency group restarts wrong containers
 
-Dependency groups restart all members in order when any member needs a restart. If the wrong containers are restarting, check your `dependency_groups` configuration — a container might be in a group it shouldn't be in.
+Dependency groups restart all members in order when any member needs a restart. If the wrong containers are restarting, check your `dependency_groups` configuration; a container might be in a group it shouldn't be in.
 
 ---
 
@@ -85,7 +85,7 @@ Dependency groups restart all members in order when any member needs a restart. 
 The dashboard uses Server-Sent Events (SSE) for live updates. If it stops updating:
 
 - Refresh the page to re-establish the SSE connection.
-- Check if a reverse proxy is buffering SSE responses — configure it to pass through `text/event-stream` without buffering.
+- Check if a reverse proxy is buffering SSE responses: configure it to pass through `text/event-stream` without buffering.
 - Check that the DockLlama container is still running: `docker logs dockllama --tail 10`.
 
 ### Health check shows failing but container is fine
@@ -107,6 +107,6 @@ docker logs dockllama --tail 50
 ```
 
 Common log patterns to look for:
-- `Failed to parse Ollama response` — the model returned non-JSON. Consider switching models.
-- `Cooldown active` — restart was blocked by the boot-loop protection.
-- `Evaluation timeout` — the model took too long. Increase timeout or use a faster model.
+- `Failed to parse Ollama response`: the model returned non-JSON. Consider switching models.
+- `Cooldown active`: restart was blocked by the boot-loop protection.
+- `Evaluation timeout`: the model took too long. Increase timeout or use a faster model.
